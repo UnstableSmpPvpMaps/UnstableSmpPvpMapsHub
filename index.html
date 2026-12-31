@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="UnstableSmpPvpMaps posts and simulator hub.">
+<title>UnstableSmpPvpMaps Hub</title>
+<style>
+  :root { color-scheme: light; --bg: #f5f7fb; --panel: #fff; --text: #172033; --muted: #60708d; --accent: #6657d9; --accent-2: #087f8c; --border: #dfe5f0; --shadow: 0 14px 35px rgba(48,63,94,.12); }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--text); background: linear-gradient(180deg, #eef3ff 0, var(--bg) 420px); }
+  a { color: inherit; }
+  .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+  header { padding: 72px 0 34px; }
+  .eyebrow { color: var(--accent-2); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; }
+  h1 { max-width: 720px; margin: 12px 0; font-size: clamp(2.4rem, 6vw, 5rem); line-height: .98; letter-spacing: -.06em; }
+  .intro { max-width: 720px; color: var(--muted); font-size: 1.08rem; line-height: 1.65; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .social { padding: 11px 15px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); text-decoration: none; font-weight: 800; box-shadow: 0 5px 15px rgba(48,63,94,.06); }
+  .social:hover, .button:hover { transform: translateY(-2px); }
+  .toolbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 28px 0 34px; }
+  .search-box { position: relative; flex: 1 1 300px; }
+  input { width: 100%; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; color: var(--text); background: var(--panel); font: inherit; outline: none; box-shadow: 0 5px 15px rgba(48,63,94,.05); }
+  input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(102,87,217,.15); }
+  .suggestions { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; right: 0; max-height: 320px; overflow-y: auto; margin: 0; padding: 6px; list-style: none; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+  .suggestions[hidden], .results-title[hidden] { display: none; }
+  .suggestions li { padding: 11px 12px; border-radius: 9px; cursor: pointer; }
+  .suggestions li.active, .suggestions li:hover { background: #eef0ff; }
+  .results-title { margin: 0 0 18px; }
+  select { border: 1px solid var(--border); border-radius: 14px; padding: 14px 12px; color: var(--text); background: var(--panel); font: inherit; cursor: pointer; }
+  .count { color: var(--muted); font-size: .95rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; padding-bottom: 52px; }
+  .card { display: flex; flex-direction: column; overflow: hidden; min-height: 420px; background: var(--panel); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow); }
+  .post-image { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #e9edf6; }
+  .card.paid .post-image { filter: blur(12px); transform: scale(1.04); }
+  .card-body { display: flex; flex: 1; flex-direction: column; padding: 20px; }
+  .tag { align-self: flex-start; padding: 6px 10px; border: 1px solid rgba(34,211,238,.3); border-radius: 999px; color: var(--accent-2); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .tag.free { color: #147a4b; border-color: rgba(20,122,75,.25); }
+  .card h2 { margin: 18px 0 8px; font-size: 1.35rem; line-height: 1.15; }
+  .description { margin: 12px 0 0; color: var(--muted); line-height: 1.55; font-size: .94rem; white-space: pre-line; }
+  .card.paid .description { filter: blur(6px); opacity: .7; user-select: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 24px; }
+  .button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 10px 14px; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: .9rem; }
+  .primary { color: #fff; background: linear-gradient(135deg, var(--accent), #8b6ff2); }
+  .secondary { border: 1px solid var(--border); background: #f8faff; }
+  footer { padding: 0 0 44px; color: var(--muted); font-size: .88rem; }
+  .empty { grid-column: 1/-1; padding: 32px; border: 1px dashed var(--border); border-radius: 18px; color: var(--muted); text-align: center; }
+  @media (max-width: 640px) { header { padding-top: 44px; } .wrap { width: min(100% - 22px, 1120px); } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="eyebrow">UnstableSmpPvpMaps</div>
+  <h1>Unstable SMP Post Hub</h1>
+  <p class="intro">Browse every post currently listed on the creator page. Search by post name to find one quickly.</p>
+  <nav class="links" aria-label="Creator links">
+    <a class="social" href="https://www.youtube.com/@UnstableSmpPvpMaps" target="_blank" rel="noopener">▶ YouTube channel</a>
+    <a class="social" href="https://www.patreon.com/cw/UnstableSmpPvpMaps" target="_blank" rel="noopener">♥ Patreon page</a>
+  </nav>
+  <div class="toolbar">
+    <div class="search-box">
+      <input id="search" type="search" placeholder="Search post names…" aria-label="Search posts" autocomplete="off">
+      <ul id="suggestions" class="suggestions" hidden></ul>
+    </div>
+    <select id="sort" aria-label="Sort posts">
+      <option value="recommended">Sort: Recommended</option>
+      <option value="free">Sort: Free first</option>
+      <option value="paid">Sort: Paid first</option>
+    </select>
+    <span id="count" class="count" aria-live="polite"></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2 id="resultsTitle" class="results-title" hidden></h2>
+  <section id="posts" class="grid" aria-label="Patreon posts"></section>
+</main>
+
+<footer class="wrap">Copyright (C) UnstableSmpPvpMaps</footer>
+
+<script>
+const folder = './UnstableSmpPvpMaps Hub_files/';
+const page = 'https://www.patreon.com/UnstableSmpPvpMaps/posts/';
+const file = 'https://www.patreon.com/file?h=';
+const paid = (title, slug, image) => ({ title, slug, image, type: 'Paid', description: 'To access this post, you must buy it on my Patreon account.', files: [] });
+const free = (title, slug, image, description, files = [], type = 'Free') => ({ title, slug, image, type, description, files });
+
+const posts = [
+  free('Tutorial on How to play my paid maps', 'tutorial-on-how-179303422', 'Gemini_Generated_Image.jpeg',
+    "I've noticed people can't play them due to glitches.\n\nI'm making a video on how to fix them all.\n\nLink is:\nhttps://www.youtube.com/watch?v=OUcgDKLxkQk",
+    [['Watch tutorial', 'https://www.youtube.com/watch?v=OUcgDKLxkQk']]),
+  free('Small Request', 'small-request-179221807', 'image.png',
+    'Description not available due to publicly disclosed information.'),
+  free('Null Simulator Release Coming up Soon', 'null-simulator-178869911', '',
+    'Would you guys be willing to buy it?\n\nIt will have farlands fight as spoke, Null end civ fight as Wemmbu, spoke or Null soldier. Also the overworld null base fight as Wemmbu, Spoke or Null soldier. So prepare beforehand and download the required mods.\n\nBy the way they might be seperate worlds due to the fact that the schematics are too big to paste so I will make them seperate most likely\n\nRequired Mods:\n\nUnstable Generation\nVexbot (Latest one from modrinth preferabely my one for no glitches or errors\nVersion 1.21.11',
+    [['Vexbot mod', file + '178869911&m=807962271']], 'Free / Coming soon'),
+  free('Map Ideas', 'map-ideas-177498303', '', 'Tell me good simulators I should make for the community'),
+  { ...paid('Tier 2 Custom Maps', 'tier-2-custom-177375922', 'image(1).png'), label: 'Tier 2' },
+  free('Wraith Simulator', 'wraith-simulator-177288830', 'images.jpeg',
+    "In this map you can play as the Wraith or Wemmbu and fight in Wemmbu's treehouse\n\nIf it doesnt work run /vexbot settings advancedspawn true and make sure to click import kits in the map",
+    [['Download ZIP', file + '177288830&m=797359502']]),
+  paid('Unstable SMP All-in-one Simulator — 11 Fights', 'unstable-smp-all-177208932', '2026-12-04_17.31.10.png'),
+  paid('Unstable SMP Full Map — 50+ Builds', 'unstable-smp-map-170517843', 'Screenshot 2026-08-01 125500.png'),
+  free('Unstable SMP: Wemmbu vs Flame Old Base', 'unstable-smp-vs-168941755', 'Screenshot 2026-09-08 203439.png',
+    'This is the Unstable Smp Wemmbu vs Flame old base Simulator.\n\nIn this map you can\n\nFight as Flame against Wemmbu in his old base\nFight as Wemmbu against Flame in his old base\n\nExtra Features Include\n\nImport Kits (Only need to do once)\nKill loot on the Floor\nClear Effects\nGet Night vision\nRemove Night vision\nKill everyone',
+    [['Download ZIP', file + '168941755&m=741121078']]),
+  paid('Wemmbu vs Yungyx Army', 'wemmbu-vs-yungyx-168854051', 'Screenshot 2026-09-07 221618.png'),
+  paid('Unstable SMP End Fight Simulator', 'unstable-smp-end-168745381', '2026-09-06_15.14.49_2.png'),
+  paid('Unstable SMP Mafia All-in-one Simulator', 'unstable-smp-all-165425908', 'Screenshot 2026-08-01 125500(1).png'),
+  paid('Minecraft Unstable SMP Purgatory Simulator', 'minecraft-smp-164420304', 'Screenshot 2026-07-21 204729.png')
+];
+
+const $ = id => document.getElementById(id);
+const search = $('search'), box = $('suggestions'), heading = $('resultsTitle'), grid = $('posts');
+let matches = [], active = -1;
+let shownQuery = '';
+
+const fallback = title => 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675"><rect width="1200" height="675" fill="#e7ebf5"/><text x="600" y="340" text-anchor="middle" fill="#172033" font-family="Arial" font-size="44" font-weight="700">${title}</text></svg>`);
+const find = q => posts.filter(p => p.title.toLowerCase().includes(q.toLowerCase()));
+const close = () => { box.hidden = true; active = -1; };
+
+function render(query) {
+  const list = find(query);
+  const order = $('sort').value;
+  // Recommended keeps the original order; the others move that type to the top
+  if (order !== 'recommended') {
+    const first = p => (p.type === 'Paid') === (order === 'paid') ? 0 : 1;
+    list.sort((a, b) => first(a) - first(b));
+  }
+  $('count').textContent = `${list.length} matching post${list.length === 1 ? '' : 's'}`;
+  grid.innerHTML = list.length ? list.map(p => `
+    <article class="card ${p.type === 'Paid' ? 'paid' : 'free'}">
+      <img class="post-image" src="${p.image ? folder + p.image : fallback(p.title)}" alt="${p.title}" loading="lazy" onerror="this.onerror=null;this.src=fallback(this.alt)">
+      <div class="card-body">
+        <span class="tag ${p.type === 'Paid' ? '' : 'free'}">${p.label || p.type}</span>
+        <h2>${p.title}</h2>
+        <p class="description">${p.description}</p>
+        <div class="actions">
+          <a class="button primary" href="${page + p.slug}" target="_blank" rel="noopener">Open Patreon post</a>
+          ${p.files.map(([label, href]) => `<a class="button secondary" href="${href}" target="_blank" rel="noopener">${label}</a>`).join('')}
+        </div>
+      </div>
+    </article>`).join('') : '<div class="empty">No posts match that search.</div>';
+}
+
+function suggest() {
+  const q = search.value.trim();
+  active = -1;
+  if (!q) return close();
+  matches = find(q);
+  box.innerHTML = matches.length
+    ? matches.map((p, i) => `<li data-index="${i}">${p.title}</li>`).join('')
+    : '<li>No names match</li>';
+  box.hidden = false;
+}
+
+function showResults() {
+  const q = search.value.trim();
+  shownQuery = q;
+  render(q);
+  heading.textContent = `Showing results for “${q}”`;
+  heading.hidden = !q;
+  close();
+}
+
+function choose(i) {
+  search.value = matches[i].title;
+  showResults();
+}
+
+search.addEventListener('input', () => search.value ? suggest() : showResults());
+search.addEventListener('focus', suggest);
+search.addEventListener('blur', close);
+search.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (!box.hidden && active >= 0) choose(active);
+    else showResults();
+  } else if (e.key === 'Escape') {
+    close();
+  } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !box.hidden && matches.length) {
+    e.preventDefault();
+    if (e.key === 'ArrowDown') active = (active + 1) % matches.length;
+    else active = active <= 0 ? matches.length - 1 : active - 1;
+    [...box.children].forEach((li, i) => li.classList.toggle('active', i === active));
+    box.children[active].scrollIntoView({ block: 'nearest' });
+  }
+});
+box.addEventListener('mousedown', e => {
+  e.preventDefault();
+  const li = e.target.closest('[data-index]');
+  if (li) choose(li.dataset.index);
+});
+
+// Re-sort whatever results are showing now
+$('sort').addEventListener('change', () => render(shownQuery));
+render('');
+</script>
+</body>
+</html>

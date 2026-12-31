@@ -79,7 +79,6 @@
 <footer class="wrap">Copyright (C) UnstableSmpPvpMaps</footer>
 
 <script>
-const folder = './UnstableSmpPvpMaps Hub_files/';
 const page = 'https://www.patreon.com/UnstableSmpPvpMaps/posts/';
 const file = 'https://www.patreon.com/file?h=';
 const paid = (title, slug, image) => ({ title, slug, image, type: 'Paid', description: 'To access this post, you must buy it on my Patreon account.', files: [] });
@@ -110,6 +109,22 @@ const posts = [
   paid('Minecraft Unstable SMP Purgatory Simulator', 'minecraft-smp-164420304', 'Screenshot 2026-07-21 204729.png')
 ];
 
+// Picture links from Patreon, matched by the post number
+const pictures = {
+ "179303422": "https://c10.patreonusercontent.com/4/patreon-media/p/post/179303422/c3e6cb3c78aa4cf8904556d9f0ae97bb/eyJ3IjozMjB9/1.jpeg?token-hash=QVYYghlGC9sefGwoodyu3bXrXnKpTbe4lI-TjUrpSwE%3D&token-time=1799884800",
+ "179221807": "https://c10.patreonusercontent.com/4/patreon-media/p/post/179221807/b6b2bc506e3f411d9eef53a2d1094a4e/eyJhIjoxLCJ3Ijo4MjB9/1.png?token-hash=pVTDLVMqYlaThjTTQHlzta5O863O1cxKIYFU-8hEY6I%3D&token-time=1799884800",
+ "177375922": "https://c10.patreonusercontent.com/4/patreon-media/p/post/177375922/b96d2a71c9524ab2955347becf25ba17/eyJhIjoxLCJ3Ijo4MjB9/1.png?token-hash=tJHFtt-ZgHbvTf27tPXPtGKdEy8CHh2do_vtDAEUx4c%3D&token-time=1799884800",
+ "177288830": "https://c10.patreonusercontent.com/4/patreon-media/p/post/177288830/6871b1af40aa430f872a14c9c507cb19/eyJ3IjoxMDgwfQ%3D%3D/1.jpeg?token-hash=kMpS0GBKELfWl5KeJMuksSxH0BoZLxqplVTSW4pdQAg%3D&token-time=1799884800",
+ "177208932": "https://c10.patreonusercontent.com/4/patreon-media/p/post/177208932/255cc13e75f144a49ee087e61f601e7a/eyJ3IjoxMDgwfQ%3D%3D/1.png?token-hash=usZqCstFBYylYQEHwPVQ3qqjc0FUf1-eyBFwC52q5vU%3D&token-time=1799884800",
+ "170517843": "https://c10.patreonusercontent.com/4/patreon-media/p/post/170517843/ad5cea2173f54986ab01168fbae7f123/eyJ3IjoxMDgwfQ%3D%3D/1.png?token-hash=Iyhc4dGfQgrqx-zDWddvI0TKmqgkgTYuHd_46MFK__U%3D&token-time=1799884800",
+ "168941755": "https://c10.patreonusercontent.com/4/patreon-media/p/post/168941755/a4feda1176b7407782441d3a0a9d49ae/eyJ3IjoxMDgwfQ%3D%3D/1.png?token-hash=BGNxalOjJ0Uv_VJxvRBCz-xzeAvdC33n19dF4KzzLA0%3D&token-time=1799884800",
+ "168854051": "https://c10.patreonusercontent.com/4/patreon-media/p/post/168854051/de45208cbe7a4e9bbbd55f4a9fdd6010/eyJ3IjoxMDgwfQ%3D%3D/1.png?token-hash=CT4BWw2DRL_KVPHd2K9JDsZZd01u_2h5uj-11YbZyKA%3D&token-time=1799884800",
+ "168745381": "https://c10.patreonusercontent.com/4/patreon-media/p/post/168745381/eac58b6d1e614256b48fe88facf672a0/eyJ3IjoxMDgwfQ%3D%3D/1.png?token-hash=B2hVafBimmwzQ-1CQ3N3cbkVrHP9ZGQ1Vgt0FYeFCtg%3D&token-time=1799884800",
+ "165425908": "https://c10.patreonusercontent.com/4/patreon-media/p/post/165425908/70e67bf969c4493494bdcf3766354f83/eyJ3IjoxMDgwfQ%3D%3D/1.png?token-hash=6LsUEVYeUIReJsUOrp3kyBHlUVdPsiovwITa9xCArXk%3D&token-time=1799884800",
+ "164420304": "https://c10.patreonusercontent.com/4/patreon-media/p/post/164420304/ec2eeda7a3294753a3d44d1f1e8c923f/eyJ3IjoxMDgwfQ%3D%3D/1.png?token-hash=9_40fUc8Nm8XKhVP8vZdXQrBsMu6l8I1i00rUa2TUEs%3D&token-time=1799884800"
+};
+for (const p of posts) p.image = pictures[p.slug.split('-').pop()] || '';
+
 const $ = id => document.getElementById(id);
 const search = $('search'), box = $('suggestions'), heading = $('resultsTitle'), grid = $('posts');
 let matches = [], active = -1;
@@ -130,7 +145,7 @@ function render(query) {
   $('count').textContent = `${list.length} matching post${list.length === 1 ? '' : 's'}`;
   grid.innerHTML = list.length ? list.map(p => `
     <article class="card ${p.type === 'Paid' ? 'paid' : 'free'}">
-      <img class="post-image" src="${p.image ? folder + p.image : fallback(p.title)}" alt="${p.title}" loading="lazy" onerror="this.onerror=null;this.src=fallback(this.alt)">
+      <img class="post-image" src="${p.image || fallback(p.title)}" alt="${p.title}" loading="lazy" onerror="this.onerror=null;this.src=fallback(this.alt)">
       <div class="card-body">
         <span class="tag ${p.type === 'Paid' ? '' : 'free'}">${p.label || p.type}</span>
         <h2>${p.title}</h2>
